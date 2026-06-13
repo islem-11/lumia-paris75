@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMÏA Paris — Le soin qui connaît tes cheveux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --sage:       #4A6B5A;
+  --sage-light: #7FA390;
+  --sage-pale:  #E8F2EC;
+  --sage-deep:  #243D2F;
+  --sage-mid:   #355446;
+  --cream:      #F8F4EE;
+  --warm:       #F2EDE4;
+  --off-white:  #FDFAF6;
+  --charcoal:   #1A1A17;
+  --brown:      #5C4A3A;
+  --mid:        #6A6A65;
+  --light:      #C8C5BE;
+  --gold:       #B8955A;
+  --gold-light: #D4B07A;
+  --rose:       #C4857A;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-title: 'Italiana', serif;
+  --font-body:  'Jost', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--cream); color: var(--charcoal); overflow-x: hidden; line-height: 1.7; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--sage-light); border-radius: 2px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 4rem;
+  transition: all 0.4s ease;
+}
+nav.scrolled {
+  background: rgba(248, 244, 238, 0.97);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(74, 107, 90, 0.1);
+  padding: 0.8rem 4rem;
+}
+.nav-logo {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  letter-spacing: 0.25em;
+  color: white;
+  text-decoration: none;
+  transition: color 0.4s;
+}
+nav.scrolled .nav-logo { color: var(--sage-deep); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+.nav-links a {
+  font-size: 0.78rem; font-weight: 400; letter-spacing: 0.14em;
+  text-transform: uppercase; color: rgba(255,255,255,0.85);
+  text-decoration: none; transition: color 0.3s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+  height: 1px; background: var(--gold); transform: scaleX(0);
+  transition: transform 0.3s; transform-origin: left;
+}
+.nav-links a:hover::after { transform: scaleX(1); }
+nav.scrolled .nav-links a { color: var(--mid); }
+nav.scrolled .nav-links a:hover { color: var(--sage-deep); }
+.nav-cta {
+  background: var(--gold) !important;
+  color: white !important;
+  padding: 0.55rem 1.5rem !important;
+  border-radius: 2rem;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em;
+  transition: background 0.3s, transform 0.2s !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1600&q=85&auto=format&fit=crop');
+  background-size: cover; background-position: center 30%;
+  filter: brightness(0.55);
+  transform: scale(1.03);
+  transition: transform 8s ease;
+}
+.hero-bg.loaded { transform: scale(1); }
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(24,37,30,0.92) 0%, rgba(24,37,30,0.3) 50%, rgba(0,0,0,0.15) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 5rem 6rem;
+  width: 100%; max-width: 900px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  border: 1px solid rgba(184,149,90,0.6);
+  color: var(--gold-light);
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.45rem 1.1rem; border-radius: 2rem;
+  margin-bottom: 2rem;
+}
+.hero-badge span { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.hero-title {
+  font-family: var(--font-title);
+  font-size: clamp(3.5rem, 7vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.05em;
+  color: white;
+  margin-bottom: 1.5rem;
+}
+.hero-title em { font-family: var(--font-serif); font-style: italic; color: var(--gold-light); letter-spacing: 0.02em; }
+.hero-sub {
+  font-size: 1.05rem; font-weight: 300;
+  color: rgba(255,255,255,0.75);
+  max-width: 520px; line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+.hero-actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+.btn-gold {
+  background: var(--gold); color: white;
+  padding: 0.95rem 2.4rem; border-radius: 3rem;
+  font-family: var(--font-body); font-size: 0.85rem; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.6rem;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(184,149,90,0.4); }
+.btn-outline-white {
+  border: 1px solid rgba(255,255,255,0.5);
+  color: white; background: transparent;
+  padding: 0.95rem 2.4rem; border-radius: 3rem;
+  font-family: var(--font-body); font-size: 0.85rem; font-weight: 400;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-outline-white:hover { border-color: white; background: rgba(255,255,255,0.1); }
+.hero-scroll {
+  position: absolute; bottom: 2rem; right: 5rem; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+}
+.hero-scroll span { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); writing-mode: vertical-lr; }
+.scroll-line { width: 1px; height: 60px; background: rgba(255,255,255,0.3); position: relative; overflow: hidden; }
+.scroll-line::after {
+  content: ''; position: absolute; top: -100%; left: 0; right: 0; bottom: 0;
+  background: var(--gold);
+  animation: scrollDown 2s ease infinite;
+}
+@keyframes scrollDown { 0% { top: -100%; } 100% { top: 100%; } }
+
+.hero-stats-bar {
+  position: absolute; bottom: 0; right: 0; z-index: 2;
+  display: flex;
+  background: rgba(248,244,238,0.97);
+  backdrop-filter: blur(12px);
+}
+.hero-stat {
+  padding: 1.5rem 2.2rem;
+  border-left: 1px solid rgba(74,107,90,0.15);
+  text-align: center;
+}
+.hero-stat-num {
+  font-family: var(--font-serif);
+  font-size: 1.9rem; font-weight: 400;
+  color: var(--sage-deep); line-height: 1;
+}
+.hero-stat-label {
+  font-size: 0.68rem; font-weight: 400;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--mid); margin-top: 0.3rem;
+}
+
+/* ── PRESS ── */
+.press { background: var(--sage-deep); padding: 1.4rem 4rem; display: flex; align-items: center; gap: 3rem; overflow: hidden; }
+.press-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.3); white-space: nowrap; flex-shrink: 0; }
+.press-divider { width: 1px; height: 24px; background: rgba(255,255,255,0.15); flex-shrink: 0; }
+.press-logos { display: flex; gap: 3.5rem; align-items: center; flex-wrap: wrap; }
+.press-logo { font-family: var(--font-serif); font-size: 0.95rem; font-style: italic; color: rgba(255,255,255,0.35); letter-spacing: 0.05em; white-space: nowrap; }
+
+/* ── ABOUT ── */
+.about { display: grid; grid-template-columns: 1fr 1fr; min-height: 85vh; }
+.about-images {
+  position: relative; overflow: hidden; background: var(--warm);
+}
+.about-img-main {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  display: block;
+}
+.about-img-overlay {
+  position: absolute; bottom: 3rem; right: -2rem;
+  width: 220px; border-radius: 1rem; overflow: hidden;
+  border: 4px solid var(--off-white);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.about-img-overlay img { width: 100%; display: block; }
+.about-founded {
+  position: absolute; top: 2.5rem; left: 2.5rem;
+  background: var(--sage-deep); color: white;
+  padding: 1.2rem 1.5rem; border-radius: 0.75rem;
+}
+.about-founded-year { font-family: var(--font-serif); font-size: 2.5rem; font-weight: 400; line-height: 1; }
+.about-founded-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-top: 0.2rem; }
+.about-content {
+  padding: 6rem 5rem;
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--off-white);
+}
+.section-eyebrow {
+  font-size: 0.7rem; font-weight: 500; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 400; line-height: 1.2;
+  color: var(--sage-deep); margin-bottom: 1.5rem;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.section-body { font-size: 0.97rem; color: var(--mid); line-height: 1.85; margin-bottom: 1.5rem; }
+.about-team {
+  display: flex; gap: 1rem; margin: 2rem 0;
+  flex-wrap: wrap;
+}
+.team-pill {
+  display: flex; align-items: center; gap: 0.6rem;
+  background: var(--sage-pale); border-radius: 3rem;
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+}
+.team-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  object-fit: cover; object-position: center;
+  border: 2px solid white;
+}
+.team-info {}
+.team-name { font-size: 0.8rem; font-weight: 500; color: var(--sage-deep); line-height: 1; }
+.team-role { font-size: 0.68rem; color: var(--sage-light); }
+.about-milestones {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--light); border: 1px solid var(--light);
+  border-radius: 0.75rem; overflow: hidden; margin-top: 2.5rem;
+}
+.milestone {
+  background: var(--off-white); padding: 1.2rem;
+  text-align: center;
+}
+.milestone-year { font-family: var(--font-serif); font-size: 1.3rem; color: var(--gold); }
+.milestone-text { font-size: 0.75rem; color: var(--mid); margin-top: 0.25rem; line-height: 1.4; }
+.btn-sage {
+  background: var(--sage-deep); color: white;
+  padding: 0.9rem 2.2rem; border-radius: 3rem;
+  font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; border: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  transition: all 0.3s ease; margin-top: 2rem; width: fit-content;
+}
+.btn-sage:hover { background: var(--sage-mid); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(36,61,47,0.25); }
+
+/* ── PRODUCTS ── */
+.products { background: var(--cream); padding: 7rem 4rem; }
+.products-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; }
+.products-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem; }
+.prod-card {
+  background: var(--off-white);
+  border-radius: 1.25rem; overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  cursor: pointer; border: 1px solid rgba(0,0,0,0.05);
+  display: flex; flex-direction: column;
+}
+.prod-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,0.12); }
+.prod-img {
+  width: 100%; aspect-ratio: 3/4;
+  object-fit: cover; object-position: center;
+  display: block; transition: transform 0.5s ease;
+}
+.prod-card:hover .prod-img { transform: scale(1.04); }
+.prod-img-wrap { overflow: hidden; position: relative; }
+.prod-badge {
+  position: absolute; top: 0.9rem; left: 0.9rem;
+  background: var(--sage-deep); color: white;
+  font-size: 0.6rem; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 2rem;
+}
+.prod-body { padding: 1.1rem 1.1rem 1.3rem; flex: 1; display: flex; flex-direction: column; }
+.prod-tag { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+.prod-name { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 400; color: var(--sage-deep); margin-bottom: 0.5rem; }
+.prod-desc { font-size: 0.75rem; color: var(--mid); line-height: 1.55; margin-bottom: 1rem; flex: 1; }
+.prod-footer { display: flex; align-items: center; justify-content: space-between; }
+.prod-price { font-size: 1rem; font-weight: 500; color: var(--charcoal); }
+.prod-price span { font-size: 0.72rem; font-weight: 400; color: var(--mid); }
+.prod-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--sage-pale); color: var(--sage-deep);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; border: none; cursor: pointer;
+  transition: all 0.2s;
+}
+.prod-btn:hover { background: var(--sage-deep); color: white; }
+
+/* ── INGREDIENTS ── */
+.ingredients {
+  background: var(--sage-deep);
+  display: grid; grid-template-columns: 1fr 1fr;
+}
+.ingr-visual { position: relative; overflow: hidden; min-height: 560px; }
+.ingr-img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.ingr-content {
+  padding: 6rem 5rem;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.ingr-content .section-eyebrow { color: var(--gold-light); }
+.ingr-content .section-title { color: white; }
+.ingr-content .section-body { color: rgba(255,255,255,0.65); }
+.ingr-list { display: flex; flex-direction: column; gap: 1.2rem; margin: 2.5rem 0; }
+.ingr-item { display: flex; align-items: flex-start; gap: 1rem; }
+.ingr-icon {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.ingr-text strong { display: block; font-size: 0.92rem; font-weight: 500; color: white; margin-bottom: 0.15rem; }
+.ingr-text span { font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+.certif-strip {
+  display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem;
+}
+.certif-pill {
+  border: 1px solid rgba(184,149,90,0.4);
+  color: var(--gold-light);
+  font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; padding: 0.4rem 0.9rem; border-radius: 2rem;
+}
+
+/* ── QUIZ ── */
+.quiz-section {
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh;
+}
+.quiz-img-side { position: relative; overflow: hidden; }
+.quiz-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.quiz-img-caption {
+  position: absolute; bottom: 2.5rem; left: 2.5rem; right: 2.5rem;
+  background: rgba(248,244,238,0.95); backdrop-filter: blur(8px);
+  border-radius: 1rem; padding: 1.2rem 1.5rem;
+}
+.quiz-img-caption strong { font-family: var(--font-serif); font-size: 1rem; font-weight: 400; color: var(--sage-deep); display: block; margin-bottom: 0.25rem; }
+.quiz-img-caption span { font-size: 0.78rem; color: var(--mid); }
+.quiz-content {
+  background: var(--warm);
+  padding: 6rem 5rem;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.quiz-steps { display: flex; flex-direction: column; gap: 1.5rem; margin: 2.5rem 0; }
+.quiz-step { display: flex; gap: 1.2rem; align-items: flex-start; }
+.q-num {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--light);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-size: 1rem; color: var(--gold);
+  flex-shrink: 0;
+}
+.q-text strong { display: block; font-size: 0.9rem; font-weight: 500; color: var(--sage-deep); margin-bottom: 0.2rem; }
+.q-text span { font-size: 0.8rem; color: var(--mid); }
+.quiz-types { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; margin-top: 2.5rem; }
+.quiz-type-btn {
+  padding: 0.9rem 1rem; border-radius: 0.75rem;
+  border: 1px solid var(--light); background: white;
+  font-family: var(--font-body); font-size: 0.82rem; font-weight: 400;
+  color: var(--mid); cursor: pointer;
+  display: flex; align-items: center; gap: 0.6rem;
+  transition: all 0.2s;
+}
+.quiz-type-btn:hover, .quiz-type-btn.active {
+  border-color: var(--sage); background: var(--sage-pale); color: var(--sage-deep);
+}
+.quiz-type-btn .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  border: 1.5px solid var(--light); flex-shrink: 0;
+  transition: all 0.2s;
+}
+.quiz-type-btn.active .dot { background: var(--sage); border-color: var(--sage); }
+
+/* ── VALUES ── */
+.values { background: var(--off-white); padding: 7rem 4rem; }
+.values-inner { display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem; align-items: center; }
+.values-left .section-body { max-width: 380px; }
+.values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.val-card {
+  background: white; border-radius: 1.25rem;
+  padding: 2rem 1.75rem;
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.val-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+.val-icon {
+  width: 48px; height: 48px; border-radius: 0.75rem;
+  background: var(--sage-pale);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; margin-bottom: 1.2rem;
+}
+.val-title { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 400; color: var(--sage-deep); margin-bottom: 0.5rem; }
+.val-body { font-size: 0.8rem; color: var(--mid); line-height: 1.65; }
+
+/* ── SUBSCRIPTION ── */
+.sub-section { background: var(--cream); padding: 7rem 4rem; }
+.sub-header { text-align: center; margin-bottom: 4rem; }
+.sub-header .section-body { max-width: 460px; margin: 0 auto; }
+.sub-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 920px; margin: 0 auto; }
+.sub-card {
+  background: white; border-radius: 1.5rem;
+  padding: 2.5rem 2rem;
+  border: 1px solid rgba(0,0,0,0.06);
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.sub-card:hover { transform: translateY(-4px); box-shadow: 0 16px 50px rgba(0,0,0,0.1); }
+.sub-card.featured { background: var(--sage-deep); border-color: transparent; }
+.sub-badge-pill {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--gold); color: white;
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; padding: 0.35rem 1.1rem; border-radius: 2rem; white-space: nowrap;
+}
+.sub-name { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.8rem; }
+.sub-card.featured .sub-name { color: rgba(255,255,255,0.5); }
+.sub-price { font-family: var(--font-serif); font-size: 3rem; font-weight: 400; color: var(--sage-deep); line-height: 1; }
+.sub-card.featured .sub-price { color: white; }
+.sub-period { font-size: 0.78rem; color: var(--mid); margin: 0.3rem 0 1.8rem; }
+.sub-card.featured .sub-period { color: rgba(255,255,255,0.45); }
+.sub-features { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem; }
+.sub-features li { font-size: 0.83rem; color: var(--mid); display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.45; }
+.sub-card.featured .sub-features li { color: rgba(255,255,255,0.7); }
+.sub-features li::before { content: '✓'; color: var(--sage); font-weight: 600; font-size: 0.8rem; flex-shrink: 0; margin-top: 0.1rem; }
+.sub-card.featured .sub-features li::before { color: var(--gold-light); }
+.btn-sub {
+  width: 100%; padding: 0.9rem;
+  border-radius: 2rem;
+  font-family: var(--font-body); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  border: 1.5px solid var(--sage-deep); background: transparent; color: var(--sage-deep);
+  cursor: pointer; transition: all 0.25s; text-align: center; display: block; text-decoration: none;
+}
+.btn-sub:hover { background: var(--sage-deep); color: white; }
+.sub-card.featured .btn-sub { background: white; border-color: white; color: var(--sage-deep); }
+.sub-card.featured .btn-sub:hover { background: var(--gold); border-color: var(--gold); color: white; }
+
+/* ── TESTIMONIALS ── */
+.testi { background: var(--warm); padding: 7rem 4rem; }
+.testi-header { margin-bottom: 3.5rem; }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.testi-card {
+  background: var(--off-white); border-radius: 1.25rem;
+  padding: 2.2rem; border: 1px solid rgba(0,0,0,0.05);
+  display: flex; flex-direction: column;
+}
+.testi-stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 0.12em; margin-bottom: 1.2rem; }
+.testi-text {
+  font-family: var(--font-serif);
+  font-size: 1.05rem; font-weight: 400; font-style: italic;
+  color: var(--charcoal); line-height: 1.75;
+  margin-bottom: 1.8rem; flex: 1;
+}
+.testi-author { display: flex; align-items: center; gap: 0.9rem; }
+.testi-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  object-fit: cover; border: 2px solid var(--sage-pale);
+}
+.testi-name { font-size: 0.85rem; font-weight: 500; color: var(--charcoal); }
+.testi-type { font-size: 0.72rem; color: var(--sage-light); }
+
+/* ── ROADMAP ── */
+.roadmap { background: var(--sage-deep); padding: 7rem 4rem; }
+.roadmap .section-eyebrow { color: var(--gold-light); }
+.roadmap .section-title { color: white; }
+.roadmap-timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 4rem; position: relative; }
+.roadmap-timeline::before {
+  content: ''; position: absolute;
+  top: 28px; left: 14%; right: 14%;
+  height: 1px; background: rgba(255,255,255,0.15);
+}
+.rm-step { text-align: center; padding: 0 1.5rem; position: relative; }
+.rm-dot {
+  width: 56px; height: 56px; border-radius: 50%;
+  margin: 0 auto 1.5rem;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-size: 1rem; font-weight: 400;
+  position: relative; z-index: 1;
+}
+.rm-dot.done { background: var(--gold); color: white; }
+.rm-dot.current { background: white; color: var(--sage-deep); box-shadow: 0 0 0 4px rgba(255,255,255,0.2); }
+.rm-dot.future { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.15); }
+.rm-year { font-family: var(--font-serif); font-size: 1.2rem; color: rgba(255,255,255,0.9); margin-bottom: 0.75rem; }
+.rm-title { font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.75); margin-bottom: 0.5rem; }
+.rm-desc { font-size: 0.75rem; color: rgba(255,255,255,0.4); line-height: 1.55; }
+
+/* ── FOOTER ── */
+footer { background: var(--charcoal); padding: 5rem 4rem 2.5rem; }
+.footer-top { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
+.footer-logo { font-family: var(--font-title); font-size: 2.2rem; letter-spacing: 0.25em; color: white; display: block; margin-bottom: 1rem; }
+.footer-desc { font-size: 0.83rem; color: rgba(255,255,255,0.45); line-height: 1.7; max-width: 280px; margin-bottom: 2rem; }
+.footer-socials { display: flex; gap: 0.65rem; }
+.footer-social {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.5); text-decoration: none;
+  font-size: 0.7rem; font-weight: 500; letter-spacing: 0.05em;
+  transition: all 0.2s;
+}
+.footer-social:hover { border-color: var(--gold); color: var(--gold-light); }
+.footer-col-title { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 1.4rem; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.footer-links a { font-size: 0.83rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: white; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-copy { font-size: 0.73rem; color: rgba(255,255,255,0.25); }
+.footer-certifs { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.certif-tag { border: 1px solid rgba(255,255,255,0.12); border-radius: 2rem; padding: 0.3rem 0.8rem; font-size: 0.65rem; color: rgba(255,255,255,0.35); letter-spacing: 0.08em; }
+
+/* ── FLOATING CTA ── */
+.floating {
+  position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  background: var(--sage-deep); color: white;
+  padding: 1rem 1.6rem 1rem 1.8rem;
+  border-radius: 4rem;
+  display: flex; align-items: center; gap: 1.5rem;
+  box-shadow: 0 8px 40px rgba(36,61,47,0.5);
+  z-index: 150; font-size: 0.83rem; white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s, transform 0.4s;
+  transform: translateX(-50%) translateY(10px);
+}
+.floating.visible { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+.floating strong { font-weight: 500; }
+.floating .btn-gold { padding: 0.55rem 1.3rem; font-size: 0.75rem; }
+
+/* ── ANIMATIONS ── */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  nav { padding: 1rem 2rem; }
+  nav.scrolled { padding: 0.8rem 2rem; }
+  .hero-content { padding: 0 2rem 5rem; }
+  .hero-stats-bar { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .hero-stat { border-top: 1px solid rgba(74,107,90,0.15); }
+  .about, .ingredients, .quiz-section { grid-template-columns: 1fr; }
+  .about-images { min-height: 400px; }
+  .about-content, .ingr-content, .quiz-content { padding: 4rem 2rem; }
+  .products { padding: 5rem 2rem; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .products-header { flex-direction: column; gap: 1rem; }
+  .values { padding: 5rem 2rem; }
+  .values-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .sub-section { padding: 5rem 2rem; }
+  .sub-plans { grid-template-columns: 1fr; max-width: 420px; }
+  .testi { padding: 5rem 2rem; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .roadmap { padding: 5rem 2rem; }
+  .roadmap-timeline { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .roadmap-timeline::before { display: none; }
+  footer { padding: 4rem 2rem 2rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .press { padding: 1.4rem 2rem; gap: 1.5rem; }
+  .hero-scroll { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">LUMÏA</a>
+  <ul class="nav-links">
+    <li><a href="#about">L'entreprise</a></li>
+    <li><a href="#produits">Produits</a></li>
+    <li><a href="#valeurs">Valeurs</a></li>
+    <li><a href="#abonnement">Abonnement</a></li>
+    <li><a href="#abonnement" class="nav-cta">Commencer le quiz</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span>Paris · Fondée 2024 · Cosmos Organic</div>
+    <h1 class="hero-title">Le soin qui<br><em>connaît</em><br>tes cheveux.</h1>
+    <p class="hero-sub">Un shampoing solide, formulé par intelligence artificielle selon ton profil capillaire exact. 100% naturel, certifié vegan, livré chaque mois en emballage kraft.</p>
+    <div class="hero-actions">
+      <a href="#quiz" class="btn-gold">Découvrir ma formule →</a>
+      <a href="#produits" class="btn-outline-white">Voir les gammes</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+  <div class="hero-stats-bar">
+    <div class="hero-stat"><div class="hero-stat-num">5</div><div class="hero-stat-label">Gammes ciblées</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">0</div><div class="hero-stat-label">Plastique utilisé</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-label">Naturel & Vegan</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">12€</div><div class="hero-stat-label">À partir de</div></div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<div class="press">
+  <span class="press-label">Ils parlent de nous</span>
+  <div class="press-divider"></div>
+  <div class="press-logos">
+    <span class="press-logo">Vogue Paris</span>
+    <span class="press-logo">Marie Claire</span>
+    <span class="press-logo">Elle France</span>
+    <span class="press-logo">Cosmopolitan</span>
+    <span class="press-logo">Le Monde</span>
+    <span class="press-logo">Madame Figaro</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-images">
+    <img class="about-img-main reveal"
+      src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=900&q=85&auto=format&fit=crop&crop=center"
+      alt="Laboratoire LUMÏA Paris">
+    <div class="about-founded">
+      <div class="about-founded-year">2024</div>
+      <div class="about-founded-label">Fondée à Paris</div>
+    </div>
+    <div class="about-img-overlay">
+      <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&q=85&auto=format&fit=crop&crop=center"
+        alt="Équipe LUMÏA">
+    </div>
+  </div>
+  <div class="about-content">
+    <p class="section-eyebrow reveal">L'entreprise</p>
+    <h2 class="section-title reveal">La beauté naturelle<br>réinventée <em>par la science.</em></h2>
+    <p class="section-body reveal">LUMÏA SAS est née à Paris en 2024 d'une conviction simple : les soins capillaires méritent d'être aussi personnalisés que la peau. Notre équipe de 8 experts en chimie, marketing et logistique a développé un algorithme unique qui formule chaque barre en fonction de ton type de cheveux, de tes habitudes et de ton environnement.</p>
+    <p class="section-body reveal">Avec un capital initial de 300 000 € (BPI + love money), nous avons lancé notre premier laboratoire de formulation en Île-de-France. Notre mission : rendre le soin premium naturel accessible à tous, sans compromis sur l'éthique ni sur l'efficacité.</p>
+    <div class="about-team reveal">
+      <div class="team-pill">
+        <img class="team-avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=80&q=80&auto=format&fit=crop&crop=face" alt="Directrice R&D">
+        <div class="team-info"><div class="team-name">Sophie M.</div><div class="team-role">Dir. R&D</div></div>
+      </div>
+      <div class="team-pill">
+        <img class="team-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80&auto=format&fit=crop&crop=face" alt="CTO">
+        <div class="team-info"><div class="team-name">Antoine D.</div><div class="team-role">CTO</div></div>
+      </div>
+      <div class="team-pill">
+        <img class="team-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=80&q=80&auto=format&fit=crop&crop=face" alt="CMO">
+        <div class="team-info"><div class="team-name">Léa R.</div><div class="team-role">CMO</div></div>
+      </div>
+    </div>
+    <div class="about-milestones reveal">
+      <div class="milestone"><div class="milestone-year">300K€</div><div class="milestone-text">Capital de départ BPI + love money</div></div>
+      <div class="milestone"><div class="milestone-year">8</div><div class="milestone-text">Experts chimie, marketing & logistique</div></div>
+      <div class="milestone"><div class="milestone-year">+15%</div><div class="milestone-text">Croissance marché beauté naturelle/an</div></div>
+    </div>
+    <a href="#quiz" class="btn-sage reveal">Notre histoire complète →</a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="produits">
+  <div class="products-header reveal">
+    <div>
+      <p class="section-eyebrow">Nos gammes</p>
+      <h2 class="section-title">5 formules,<br><em>un cheveu</em> parfaitement nourri.</h2>
+    </div>
+    <a href="#abonnement" class="btn-sage">Trouver ma gamme →</a>
+  </div>
+  <div class="products-grid">
+
+    <div class="prod-card reveal reveal-delay-1">
+      <div class="prod-img-wrap">
+        <img class="prod-img"
+          src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500&q=85&auto=format&fit=crop&crop=center"
+          alt="Shampoing solide cheveux secs LUMÏA">
+        <span class="prod-badge">Bestseller</span>
+      </div>
+      <div class="prod-body">
+        <div class="prod-tag">Cheveux secs</div>
+        <div class="prod-name">Lumineux Sec</div>
+        <div class="prod-desc">Beurre de karité & huile d'argan pressée à froid pour réparer et illuminer les cheveux abîmés en profondeur.</div>
+        <div class="prod-footer">
+          <div class="prod-price">14 € <span>/ barre</span></div>
+          <button class="prod-btn" aria-label="Ajouter au panier">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal reveal-delay-2">
+      <div class="prod-img-wrap">
+        <img class="prod-img"
+          src="https://images.unsplash.com/photo-1599305090598-fe179d501227?w=500&q=85&auto=format&fit=crop&crop=center"
+          alt="Shampoing solide cheveux gras LUMÏA">
+      </div>
+      <div class="prod-body">
+        <div class="prod-tag">Cheveux gras</div>
+        <div class="prod-name">Équilibre Gras</div>
+        <div class="prod-desc">Argile blanche purifiante & ortie bio pour réguler le sébum sans dessécher le cuir chevelu.</div>
+        <div class="prod-footer">
+          <div class="prod-price">12 € <span>/ barre</span></div>
+          <button class="prod-btn" aria-label="Ajouter au panier">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal reveal-delay-3">
+      <div class="prod-img-wrap">
+        <img class="prod-img"
+          src="https://images.unsplash.com/photo-1617897903246-719242758050?w=500&q=85&auto=format&fit=crop&crop=center"
+          alt="Shampoing solide cheveux bouclés LUMÏA">
+      </div>
+      <div class="prod-body">
+        <div class="prod-tag">Frisés & Bouclés</div>
+        <div class="prod-name">Curl Réveil</div>
+        <div class="prod-desc">Beurre de karité & lait de coco pour définir et sublimer chaque boucle avec éclat et légèreté.</div>
+        <div class="prod-footer">
+          <div class="prod-price">16 € <span>/ barre</span></div>
+          <button class="prod-btn" aria-label="Ajouter au panier">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal reveal-delay-4">
+      <div class="prod-img-wrap">
+        <img class="prod-img"
+          src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=500&q=85&auto=format&fit=crop&crop=center"
+          alt="Shampoing solide cheveux colorés LUMÏA">
+      </div>
+      <div class="prod-body">
+        <div class="prod-tag">Cheveux colorés</div>
+        <div class="prod-name">Couleur Protect</div>
+        <div class="prod-desc">Grenade & kératine végétale pour préserver l'éclat et la durée de ta couleur au lavage après lavage.</div>
+        <div class="prod-footer">
+          <div class="prod-price">18 € <span>/ barre</span></div>
+          <button class="prod-btn" aria-label="Ajouter au panier">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal reveal-delay-4">
+      <div class="prod-img-wrap">
+        <img class="prod-img"
+          src="https://images.unsplash.com/photo-1585751119414-ef2636f8aede?w=500&q=85&auto=format&fit=crop&crop=center"
+          alt="Shampoing solide cheveux mixtes LUMÏA">
+      </div>
+      <div class="prod-body">
+        <div class="prod-tag">Cheveux mixtes</div>
+        <div class="prod-name">Harmonie Mixte</div>
+        <div class="prod-desc">Aloe vera & zinc pour équilibrer racines grasses et pointes sèches en une seule barre intelligente.</div>
+        <div class="prod-footer">
+          <div class="prod-price">13 € <span>/ barre</span></div>
+          <button class="prod-btn" aria-label="Ajouter au panier">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section class="ingredients">
+  <div class="ingr-visual">
+    <img class="ingr-img"
+      src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=900&q=85&auto=format&fit=crop&crop=center"
+      alt="Ingrédients naturels LUMÏA">
+  </div>
+  <div class="ingr-content">
+    <p class="section-eyebrow reveal">Nos ingrédients</p>
+    <h2 class="section-title reveal">Sourcés en France,<br>formulés <em>avec soin.</em></h2>
+    <p class="section-body reveal">Chaque ingrédient est sélectionné selon trois critères absolus : origine traçable, certification bio, et efficacité prouvée. Aucun compromis.</p>
+    <div class="ingr-list">
+      <div class="ingr-item reveal">
+        <div class="ingr-icon">🫒</div>
+        <div class="ingr-text">
+          <strong>Huile d'argan du Maroc</strong>
+          <span>Pressée à froid, riche en vitamine E et acides gras essentiels. Répare et illumine.</span>
+        </div>
+      </div>
+      <div class="ingr-item reveal">
+        <div class="ingr-icon">🌿</div>
+        <div class="ingr-text">
+          <strong>Aloe vera & ortie bio France</strong>
+          <span>Cultivés sans pesticides, récoltés à maturité pour une concentration maximale en actifs.</span>
+        </div>
+      </div>
+      <div class="ingr-item reveal">
+        <div class="ingr-icon">🥥</div>
+        <div class="ingr-text">
+          <strong>Lait de coco & beurre de karité</strong>
+          <span>Pour la définition des boucles et l'hydratation longue durée des cheveux les plus secs.</span>
+        </div>
+      </div>
+      <div class="ingr-item reveal">
+        <div class="ingr-icon">🔬</div>
+        <div class="ingr-text">
+          <strong>Formulation par algorithme IA</strong>
+          <span>Notre moteur de personnalisation ajuste les ratios selon ton profil capillaire exact.</span>
+        </div>
+      </div>
+    </div>
+    <div class="certif-strip reveal">
+      <span class="certif-pill">Cosmos Organic</span>
+      <span class="certif-pill">ECOCERT</span>
+      <span class="certif-pill">100% Vegan</span>
+      <span class="certif-pill">Zéro Plastique</span>
+      <span class="certif-pill">CO₂ Neutre 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz">
+  <div class="quiz-img-side">
+    <img class="quiz-img"
+      src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=85&auto=format&fit=crop&crop=top"
+      alt="Personnalisation capillaire LUMÏA">
+    <div class="quiz-img-caption">
+      <strong>Formulé pour toi, dès la 1ère barre.</strong>
+      <span>Notre algorithme analyse 12 paramètres capillaires pour créer ta formule unique.</span>
+    </div>
+  </div>
+  <div class="quiz-content">
+    <p class="section-eyebrow reveal">Personnalisation IA</p>
+    <h2 class="section-title reveal">Ta formule,<br><em>unique</em> comme toi.</h2>
+    <p class="section-body reveal">En 3 minutes, notre algorithme analyse ton type de cheveux, tes habitudes et tes objectifs pour créer ta barre idéale. Efficace dès la première utilisation.</p>
+    <div class="quiz-steps">
+      <div class="quiz-step reveal">
+        <div class="q-num">1</div>
+        <div class="q-text"><strong>Décris tes cheveux</strong><span>Type, texture, problèmes, habitudes de lavage</span></div>
+      </div>
+      <div class="quiz-step reveal">
+        <div class="q-num">2</div>
+        <div class="q-text"><strong>Tes objectifs beauté</strong><span>Hydratation, volume, éclat, anti-chute…</span></div>
+      </div>
+      <div class="quiz-step reveal">
+        <div class="q-num">3</div>
+        <div class="q-text"><strong>Ta formule est prête</strong><span>Livrée sous 48h dans ton emballage kraft recyclable</span></div>
+      </div>
+    </div>
+    <p style="font-size:0.8rem; color:var(--mid); margin-bottom:1rem;" class="reveal">Quel est ton type de cheveux ?</p>
+    <div class="quiz-types reveal">
+      <button class="quiz-type-btn active" onclick="selectType(this)"><div class="dot"></div>Secs & abîmés</button>
+      <button class="quiz-type-btn" onclick="selectType(this)"><div class="dot"></div>Gras & fins</button>
+      <button class="quiz-type-btn" onclick="selectType(this)"><div class="dot"></div>Frisés & bouclés</button>
+      <button class="quiz-type-btn" onclick="selectType(this)"><div class="dot"></div>Colorés & traités</button>
+    </div>
+    <a href="#abonnement" class="btn-sage reveal" style="margin-top:2rem;">Commencer le quiz complet →</a>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values" id="valeurs">
+  <div class="values-inner">
+    <div class="values-left">
+      <p class="section-eyebrow reveal">Ce qui nous définit</p>
+      <h2 class="section-title reveal">La beauté naturelle<br>sans <em>compromis.</em></h2>
+      <p class="section-body reveal">Chez LUMÏA, chaque ingrédient est sourcé en France, chaque formule est certifiée Cosmos Organic par ECOCERT, et chaque emballage est conçu pour ne laisser aucune trace.</p>
+      <a href="#about" class="btn-sage reveal">Notre manifeste →</a>
+    </div>
+    <div class="values-grid">
+      <div class="val-card reveal">
+        <div class="val-icon">🌿</div>
+        <div class="val-title">100% Naturel</div>
+        <div class="val-body">Ingrédients sourcés en France, formules véganes certifiées Cosmos Organic ECOCERT. Aucun sulfate, silicone ou parabène.</div>
+      </div>
+      <div class="val-card reveal reveal-delay-1">
+        <div class="val-icon">🧬</div>
+        <div class="val-title">Personnalisé par IA</div>
+        <div class="val-body">Notre algorithme adapte chaque formule à ton profil capillaire unique — type, texture, habitudes et objectifs.</div>
+      </div>
+      <div class="val-card reveal reveal-delay-2">
+        <div class="val-icon">♻️</div>
+        <div class="val-title">Zéro Plastique</div>
+        <div class="val-body">Emballage kraft 100% recyclable et compostable. Objectif CO₂ neutre dès 2026. Chaque barre évite 3 bouteilles en plastique.</div>
+      </div>
+      <div class="val-card reveal reveal-delay-3">
+        <div class="val-icon">🔍</div>
+        <div class="val-title">Traçabilité totale</div>
+        <div class="val-body">QR code sur chaque barre : l'origine exacte de chaque ingrédient, lisible en un scan. La transparence comme engagement.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIPTION -->
+<section class="sub-section" id="abonnement">
+  <div class="sub-header">
+    <p class="section-eyebrow reveal">Abonnement mensuel</p>
+    <h2 class="section-title reveal" style="margin:0 auto 0.8rem;">Une livraison, <em>zéro effort.</em></h2>
+    <p class="section-body reveal" style="margin:0 auto;">Reçois ta barre chaque mois, adaptée à tes cheveux. Modifiable, suspendable, sans engagement.</p>
+  </div>
+  <div class="sub-plans">
+    <div class="sub-card reveal">
+      <div class="sub-name">Découverte</div>
+      <div class="sub-price">20€</div>
+      <div class="sub-period">Kit 2 barres · sans engagement</div>
+      <ul class="sub-features">
+        <li>2 barres personnalisées incluses</li>
+        <li>Quiz capillaire complet</li>
+        <li>Livraison offerte dès le 1er mois</li>
+        <li>Emballage kraft recyclable</li>
+      </ul>
+      <a href="#" class="btn-sub">Commencer</a>
+    </div>
+    <div class="sub-card featured reveal">
+      <div class="sub-badge-pill">Le plus choisi</div>
+      <div class="sub-name">Mensuel</div>
+      <div class="sub-price">15€</div>
+      <div class="sub-period">/ mois · engagement 3 mois</div>
+      <ul class="sub-features">
+        <li>1 barre/mois sur mesure</li>
+        <li>–15% vs prix unitaire</li>
+        <li>Reformulation gratuite si besoin</li>
+        <li>Accès appli mobile LUMÏA</li>
+        <li>Programme parrainage 5€</li>
+      </ul>
+      <a href="#" class="btn-sub">S'abonner</a>
+    </div>
+    <div class="sub-card reveal">
+      <div class="sub-name">Annuel</div>
+      <div class="sub-price">12€</div>
+      <div class="sub-period">/ mois · engagement 12 mois</div>
+      <ul class="sub-features">
+        <li>1 barre/mois sur mesure</li>
+        <li>–30% vs prix unitaire</li>
+        <li>Accès prioritaire nouveautés</li>
+        <li>Consultation capillaire offerte</li>
+      </ul>
+      <a href="#" class="btn-sub">S'abonner</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi" id="avis">
+  <div class="testi-header">
+    <p class="section-eyebrow reveal">Témoignages</p>
+    <h2 class="section-title reveal">Elles ont <em>essayé.</em><br>Elles ne reviennent plus en arrière.</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">« Mes cheveux secs n'avaient jamais été aussi hydratés. La barre LUMÏA Lumineux Sec a littéralement transformé ma routine en deux semaines. »</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&q=80&auto=format&fit=crop&crop=face" alt="Camille L.">
+        <div><div class="testi-name">Camille L.</div><div class="testi-type">Professionnelle · Paris 11e</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">« En tant qu'homme, trouver un shampoing vegan, efficace et qui respecte mes cheveux épais, c'était presque impossible. LUMÏA l'a fait. »</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80&auto=format&fit=crop&crop=face" alt="Thomas M.">
+        <div><div class="testi-name">Thomas M.</div><div class="testi-type">Consommateur engagé · Lyon</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">« L'emballage est magnifique, je ne culpabilise plus. Mes boucles sont définies dès la première utilisation. Le quiz capillaire est bluffant. »</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=80&q=80&auto=format&fit=crop&crop=face" alt="Sofia R.">
+        <div><div class="testi-name">Sofia R.</div><div class="testi-type">Étudiante · Bordeaux</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="roadmap">
+  <p class="section-eyebrow reveal">Roadmap stratégique</p>
+  <h2 class="section-title reveal">De Paris à <em>l'Europe,</em><br>étape par étape.</h2>
+  <div class="roadmap-timeline">
+    <div class="rm-step reveal">
+      <div class="rm-dot done">✓</div>
+      <div class="rm-year">2024</div>
+      <div class="rm-title">Lancement</div>
+      <div class="rm-desc">Site D2C + 3 gammes. 500 abonnés en Île-de-France. Premiers partenariats influenceurs.</div>
+    </div>
+    <div class="rm-step reveal reveal-delay-1">
+      <div class="rm-dot current">25</div>
+      <div class="rm-year">2025</div>
+      <div class="rm-title">Expansion nationale</div>
+      <div class="rm-desc">Extension France + pharmacies. 5 000 abonnés. Certification Cosmos Organic. Break-even atteint.</div>
+    </div>
+    <div class="rm-step reveal reveal-delay-2">
+      <div class="rm-dot future">26</div>
+      <div class="rm-year">2026</div>
+      <div class="rm-title">Europe & gamme homme</div>
+      <div class="rm-desc">Belgique, Suisse, Espagne. Gamme homme lancée. 30 000 abonnés. CO₂ neutre.</div>
+    </div>
+    <div class="rm-step reveal reveal-delay-3">
+      <div class="rm-dot future">27+</div>
+      <div class="rm-year">2027+</div>
+      <div class="rm-title">Série A & IPO</div>
+      <div class="rm-desc">Levée de fonds Série A. 150 000 abonnés en Europe. Rentabilité nette. IPO horizon 2030.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <span class="footer-logo">LUMÏA</span>
+      <p class="footer-desc">Le soin capillaire naturel, personnalisé et responsable. Conçu à Paris, formulé pour toi, livré chaque mois en emballage kraft recyclable.</p>
+      <div class="footer-socials">
+        <a href="#" class="footer-social" aria-label="Instagram">IG</a>
+        <a href="#" class="footer-social" aria-label="TikTok">TK</a>
+        <a href="#" class="footer-social" aria-label="Facebook">FB</a>
+        <a href="#" class="footer-social" aria-label="YouTube">YT</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Produits</p>
+      <ul class="footer-links">
+        <li><a href="#">Lumineux Sec</a></li>
+        <li><a href="#">Équilibre Gras</a></li>
+        <li><a href="#">Curl Réveil</a></li>
+        <li><a href="#">Couleur Protect</a></li>
+        <li><a href="#">Harmonie Mixte</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">La marque</p>
+      <ul class="footer-links">
+        <li><a href="#">Notre histoire</a></li>
+        <li><a href="#">Nos ingrédients</a></li>
+        <li><a href="#">Certifications</a></li>
+        <li><a href="#">Blog capillaire</a></li>
+        <li><a href="#">Presse</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Aide</p>
+      <ul class="footer-links">
+        <li><a href="#">Mon compte</a></li>
+        <li><a href="#">Suivi commande</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact SAV</a></li>
+        <li><a href="#">Parrainage</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 LUMÏA SAS · Paris, France · Tous droits réservés</span>
+    <div class="footer-certifs">
+      <span class="certif-tag">Cosmos Organic</span>
+      <span class="certif-tag">ECOCERT</span>
+      <span class="certif-tag">100% Vegan</span>
+      <span class="certif-tag">CO₂ Neutre 2026</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BANNER -->
+<div class="floating" id="floatingBanner">
+  <span>🌿 <strong>Offre découverte :</strong> kit 2 barres à 20 €</span>
+  <a href="#abonnement" class="btn-gold">Essayer maintenant →</a>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const banner = document.getElementById('floatingBanner');
+  const heroBg = document.getElementById('heroBg');
+
+  window.addEventListener('load', () => {
+    setTimeout(() => heroBg.classList.add('loaded'), 100);
+  });
+
+  let bannerShown = false;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > 80) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+    if (y > 600 && !bannerShown) { banner.classList.add('visible'); bannerShown = true; }
+    else if (y < 300) { banner.classList.remove('visible'); bannerShown = false; }
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  function selectType(el) {
+    document.querySelectorAll('.quiz-type-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+</script>
+</body>
+</html>
